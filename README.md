@@ -14,9 +14,12 @@ design, or assets from any commercial product are used here.
   `python -m agent_bot create-bot helper`.
 - **Multi-step jobs:** a bot runs tools — read/write files, run shell
   commands, fetch a URL, calculate — inside its own workspace.
-- **Approvals for sensitive actions:** overwriting files, deleting,
-  installing software, or network-touching commands pause and ask a
-  human first. Nothing sensitive runs silently.
+- **Approvals for sensitive actions:** before a routine runs, you
+  confirm once whether its sensitive steps (overwriting files,
+  deleting, installing software, or network-touching commands) may
+  run — or pass `--approve`. Without that up-front approval, sensitive
+  steps are skipped with a hint instead of running. Nothing sensitive
+  runs silently.
 - **Routines (teach by showing):** save a list of steps as a routine
   (`bots/<name>/routines/morning.json`) and replay it any time with
   `python -m agent_bot run --bot helper --routine morning`.
@@ -50,9 +53,10 @@ A routine file is JSON:
 ]}
 ```
 
-Save it as `bots/helper/routines/morning.json`, then run it. Steps that
-need approval print a hint instead of running until you pass `--approve`
-or confirm at the prompt.
+Save it as `bots/helper/routines/morning.json`, then run it. Approval
+is one up-front decision for the whole routine: pass `--approve`, or
+confirm once at the prompt before the routine starts. Without it, steps
+that need approval print a hint instead of running.
 
 ## Video episodes (same type as a Grok Bot episode)
 
@@ -93,9 +97,12 @@ fallback, which honestly only does slow camera zoom/pan over a still
 
 ## Optional model
 
-Local mode needs no key and no account. If you later want a real model,
-set `GROQ_API_KEY` in your own environment (a free Groq key you paste
-yourself) — the key is never stored in this repo.
+Local mode needs no key and no account — the chat loop understands a
+few built-in commands (`remember`, `recall`, `files`) and otherwise
+records your message. No model API is called today: setting
+`GROQ_API_KEY` currently has no effect, because the code never reads
+it. The key hook exists only as a placeholder in a docstring for a
+future version.
 
 ## Tests
 
